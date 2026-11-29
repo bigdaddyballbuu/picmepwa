@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: -apple-system, BlinkMacSystemFont, "Prompt", "Sukhumvit Set", "Segoe UI", Roboto, sans-serif;
+  
+  /* Canva Brand Identity Colors */
+  --color-brand-pink: #FF2D89;
+  --color-brand-orange: #FF8347;
+  --color-brand-purple: #8A5CF6;
+  --color-brand-pink-light: #FFF0F6;
+  --color-brand-dark: #1F1F1F;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  background-color: #FAFAFC;
+  color: #1F1F1F;
+}
+
+/* Custom scrollbar hiding for clean mobile stories & tag chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth tap transitions */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Custom Gradients from Brand Identity */
+.bg-picme-gradient {
+  background: linear-gradient(135deg, #FF2D89 0%, #FF8347 100%);
+}
+
+.text-picme-gradient {
+  background: linear-gradient(135deg, #FF2D89 0%, #FF8347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

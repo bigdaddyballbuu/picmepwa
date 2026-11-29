@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2D89" />
+      <stop offset="100%" stop-color="#FF8347" />
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFF0F5" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Rounded Squircle Background -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  
+  <!-- Camera Focus Viewfinder Corners -->
+  <!-- Top-Left -->
+  <path d="M 120 180 L 120 140 A 20 20 0 0 1 140 120 L 180 120" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Top-Right -->
+  <path d="M 332 120 L 372 120 A 20 20 0 0 1 392 140 L 392 180" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Bottom-Left -->
+  <path d="M 120 280 L 120 320 A 20 20 0 0 0 140 340 L 180 340" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Bottom-Right -->
+  <path d="M 332 340 L 372 340 A 20 20 0 0 0 392 320 L 392 280" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Playful Waving Mascot Character -->
+  <!-- Head with smile -->
+  <circle cx="260" cy="180" r="38" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" />
+  <path d="M 248 185 Q 260 198 272 185" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
+  
+  <!-- Waving rays / sparks -->
+  <line x1="312" y1="155" x2="330" y2="148" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+  <line x1="322" y1="180" x2="342" y2="180" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Body & Posing Arms -->
+  <path d="M 235 230 C 235 220, 275 220, 275 230 L 265 295 L 285 340" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Left Leg -->
+  <path d="M 248 295 L 235 340" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Raised Waving Hand (Right) -->
+  <path d="M 270 235 Q 295 210 290 185" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Left Hand on Hip -->
+  <path d="M 240 235 Q 215 250 230 270" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- PicMe Brand Wordmark -->
+  <text x="256" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Prompt', sans-serif" font-weight="900" font-size="58" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">PicMe</text>
+  <text x="256" y="455" font-family="-apple-system, BlinkMacSystemFont, 'Prompt', sans-serif" font-weight="500" font-size="20" fill="#FFF0F5" text-anchor="middle" letter-spacing="1">แค่เรียก...ก็ได้รูปสวย</text>
+</svg>
