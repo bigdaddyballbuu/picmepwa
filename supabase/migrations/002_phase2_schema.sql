@@ -79,6 +79,10 @@ create table if not exists public.photographer_blocked_dates (
 create or replace function public.check_photographer_booking_conflict()
 returns trigger as $$
 begin
+  if new.status::text not in ('pending', 'accepted', 'reschedule_requested') then
+    return new;
+  end if;
+
   -- Disallow if there is an existing pending, accepted, or reschedule_requested booking at the exact same date and time
   if exists (
     select 1 from public.bookings
@@ -111,7 +115,6 @@ create trigger trg_prevent_double_booking
   before insert or update of booking_date, booking_time, photographer_id, status
   on public.bookings
   for each row
-  when (new.status in ('pending', 'accepted', 'reschedule_requested'))
   execute function public.check_photographer_booking_conflict();
 
 -- 8. Notifications Table
@@ -262,7 +265,7 @@ create policy "Admins can view and manage reports" on public.reports
   for all using (
     exists (
       select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
+      where id = auth.uid() and role::text = 'admin'
     )
   );
 

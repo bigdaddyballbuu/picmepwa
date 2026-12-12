@@ -319,7 +319,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loginAs = (targetRole: UserRole) => switchRole(targetRole);
   const logout = () => setUser(null);
 
-  // Helper to add in-app notification
+  // Helper to add in-app notification & trigger server-side Telegram/Email notify
   const sendNotification = (userId: string, bookingId: string | undefined, type: NotificationItem['type'], title: string, body: string) => {
     const newNotif: NotificationItem = {
       id: 'notif-' + Date.now(),
@@ -332,6 +332,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       created_at: new Date().toISOString(),
     };
     persistNotifications([newNotif, ...notifications]);
+
+    // Fire-and-forget to server-side /api/notify (Telegram Bot)
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, body, type, bookingId }),
+    }).catch(() => {
+      // Ignore network errors in demo/offline mode
+    });
   };
 
   // Availability & Double-Booking Check
